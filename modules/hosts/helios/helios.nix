@@ -26,8 +26,22 @@
       };
 
       networking.firewall = {
-        allowedTCPPorts = [ 53317 ];
-        allowedUDPPorts = [ 53317 ];
+        allowedTCPPorts = [ ];
+        allowedUDPPorts = [ ];
+      };
+
+      programs.localsend = {
+        enable = true;
+        openFirewall = true;
+      };
+
+      programs.obs-studio = {
+        enable = true;
+        package = (
+          pkgs.obs-studio.override {
+            cudaSupport = true;
+          }
+        );
       };
     };
 

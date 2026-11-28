@@ -29,7 +29,6 @@
         home.packages = with pkgs; [
           carla
           libreoffice
-          localsend
           prismlauncher
           typst
           wineWow64Packages.stable
@@ -40,22 +39,13 @@
           # Fonts
           fira-sans
           font-awesome
+          libertinus
           roboto
           source-sans
           source-sans-pro
         ];
 
         fonts.fontconfig.enable = true;
-
-        # Options that idt needs a seperate module
-        programs.obs-studio = {
-          enable = true;
-          package = (
-            pkgs.obs-studio.override {
-              cudaSupport = true;
-            }
-          );
-        };
       };
   };
 }
