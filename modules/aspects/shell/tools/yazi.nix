@@ -3,8 +3,9 @@
     homeManager = { pkgs, ... }: {
       programs.yazi = {
         enable = true;
-        enableFishIntegration = true;
         enableBashIntegration = true;
+        enableFishIntegration = true;
+        enableZshIntegration = true;
         settings = {
           mgr = {
             sort_by = "natural";

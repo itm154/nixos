@@ -6,7 +6,7 @@
       den.batteries.primary-user
       den.batteries.host-aspects
 
-      (den.batteries.user-shell "fish")
+      (den.batteries.user-shell "zsh")
 
       # Git, terminal, cli applications, etc...
       den.aspects.devtools

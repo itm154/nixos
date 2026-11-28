@@ -14,7 +14,7 @@
           character = {
             success_symbol = "[❯](green)";
             error_symbol = "[❯](red)";
-            vimcmd_symbol = "[󰄛 ❮](subtext1)";
+            vimcmd_symbol = "[ ❮](subtext1)";
           };
 
           palettes.catppuccin_latte = {

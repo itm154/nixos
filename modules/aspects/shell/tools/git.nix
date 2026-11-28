@@ -96,6 +96,7 @@
         enable = true;
         enableBashIntegration = true;
         enableFishIntegration = true;
+        enableZshIntegration = true;
         settings = {
           gui = {
             nerdFontsVersion = "3";
