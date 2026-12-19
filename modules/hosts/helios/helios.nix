@@ -17,7 +17,9 @@
     nixos = { pkgs, ... }: {
       imports = [ ./_hardware-configuration/hardware-configuration.nix ];
 
-      environment.systemPackages = with pkgs; [ ];
+      environment.systemPackages = with pkgs; [
+        dix
+      ];
 
       zramSwap = {
         enable = true;

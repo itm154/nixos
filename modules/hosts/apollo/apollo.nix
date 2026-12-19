@@ -15,6 +15,7 @@
       environment.systemPackages = with pkgs; [
         sops
         ethtool
+        dix
       ];
 
       networking.firewall.allowedTCPPorts = [

@@ -12,9 +12,10 @@
 
       programs.nixcord = {
         enable = true;
-        discord.vencord.enable = true;
-        discord.krisp.enable = true;
-        discord.openASAR.enable = false;
+        discord.electron.enable = true;
+        discord.electron.clientMod = "vencord";
+        discord.electron.krisp.enable = true;
+        discord.electron.openASAR.enable = false;
 
         config = {
           useQuickCss = true;
