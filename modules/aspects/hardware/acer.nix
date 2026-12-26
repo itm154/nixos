@@ -1,29 +1,8 @@
-{ den, lib, ... }: {
+{ den, ... }: {
   den.aspects.acer = {
     nixos =
-      { config, pkgs, ... }:
+      { pkgs, ... }:
       let
-        # Temporary fix until https://github.com/NixOS/nixpkgs/pull/577973 is merged
-        kpkgs = config.boot.kernelPackages;
-
-        acer-wmi-battery = kpkgs.acer-wmi-battery.overrideAttrs (old: {
-          makeFlags = (old.makeFlags or [ ]) ++ [
-            "INSTALL_MOD_PATH=${placeholder "out"}"
-            "INSTALL_MOD_DIR=kernel/drivers/platform/x86"
-            "INSTALL_MOD_STRIP=1"
-            "DEPMOD=true"
-          ];
-
-          installFlags = [
-            "-C"
-            "${kpkgs.kernel.dev}/lib/modules/${kpkgs.kernel.modDirVersion}/build"
-            "M=$(PWD)"
-          ];
-
-          installTargets = [ "modules_install" ];
-          installPhase = null;
-        });
-
         healthmode = pkgs.writeShellApplication {
           name = "healthmode";
           runtimeInputs = with pkgs; [ coreutils ];
@@ -69,7 +48,6 @@
         };
       in
       {
-        boot.extraModulePackages = [ acer-wmi-battery ];
         boot.kernelModules = [ "acer-wmi-battery" ];
         environment.systemPackages = [ healthmode ];
       };

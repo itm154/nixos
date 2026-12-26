@@ -53,6 +53,7 @@
         wl-clipboard
         ddcutil
         unrar
+        inputs.appgrid.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
     };
 
@@ -70,7 +71,6 @@
         bibata-cursors
         kde-material-you-colors
         inputs.kwin-effects-better-blur-dx.packages.${system}.default
-        inputs.appgrid.packages.${system}.default
 
         kdePackages.ksshaskpass
       ];

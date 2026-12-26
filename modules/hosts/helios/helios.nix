@@ -37,14 +37,7 @@
         openFirewall = true;
       };
 
-      programs.obs-studio = {
-        enable = true;
-        package = (
-          pkgs.obs-studio.override {
-            cudaSupport = true;
-          }
-        );
-      };
+      programs.obs-studio.enable = true;
     };
 
     # host provides default home environment for its users
